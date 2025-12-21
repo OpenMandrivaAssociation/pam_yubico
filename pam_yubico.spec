@@ -8,6 +8,11 @@ License:	GPLv2
 Group:		System/Libraries
 Url:		https://code.google.com/p/yubico-pam/
 Source0:	http://yubico-pam.googlecode.com/files/%{name}-%{version}.tar.gz
+BuildRequires:	autoconf
+BuildRequires:	automake
+BuildRequires:	libtool-base
+BuildRequires:	slibtool
+BuildRequires:	make
 BuildRequires:	openldap-devel
 BuildRequires:	pam-devel
 BuildRequires:	ykclient-devel >= 2.3
