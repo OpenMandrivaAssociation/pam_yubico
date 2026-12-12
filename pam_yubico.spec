@@ -30,6 +30,9 @@ existing user authentication infrastructure.
 
 %build
 %serverbuild
+# OpenLDAP hides ldap_init and ldap_simple_bind_s unless this is set.
+# Preset CFLAGS, or the configure macro replaces them with optflags alone.
+export CFLAGS="%{optflags} -DLDAP_DEPRECATED=1"
 %configure2_5x \
 	--disable-static \
 	--libdir=/%{_lib} \
