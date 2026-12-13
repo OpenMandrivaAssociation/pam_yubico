@@ -1,0 +1,11 @@
+--- pam_yubico-2.4/pam_yubico.c	2010-09-09 23:38:07.000000000 +0200
++++ pam_yubico-2.4/pam_yubico.c	2026-12-13 01:00:25.390098859 +0100
+@@ -304,7 +304,7 @@
+ 		      retval = 1;
+ 		    }
+ 		}
+-	      ldap_value_free (vals);
++	      ldap_value_free_len (vals);
+ 	    }
+ 	  ldap_memfree (a);
+ 	}

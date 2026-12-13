@@ -8,6 +8,8 @@ License:	GPLv2
 Group:		System/Libraries
 Url:		https://www.yubico.com/support/terms-conditions/yubico-end-of-life-policy/eol-products/?project=yubico-pam
 Source0:	http://yubico-pam.googlecode.com/files/%{name}-%{version}.tar.gz
+# ldap_get_values_len returns bervals. ldap_value_free takes char **.
+Patch0:		pam_yubico-2.4-ldap-value-free-len.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool-base
@@ -26,7 +28,7 @@ The Yubico PAM module provides an easy way to integrate the Yubikey into your
 existing user authentication infrastructure.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 %serverbuild
